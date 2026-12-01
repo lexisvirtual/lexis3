@@ -97,19 +97,15 @@
         </div>
 
         <details class="mt-4 border border-gray-200 rounded-lg p-3">
-            <summary class="text-sm font-semibold text-gray-700 cursor-pointer">🔑 Sessão do Crove (cookies)</summary>
+            <summary class="text-sm font-semibold text-gray-700 cursor-pointer">🔑 Sessão do Crove</summary>
             <p class="text-xs text-gray-500 mt-2 mb-3">
-                Logado no Crove? F12 → Application → Cookies → api.crove.app → copie <code>crovesession</code> e
-                <code>csrftoken</code>. Vale por ~2 semanas.
+                A extensão <b>Crove Cookie Sync</b> sincroniza a sessão automaticamente enquanto você estiver logado
+                no Crove. Se a sessão expirar, ela abre o login do Crove sozinha. Use o PIN abaixo só para checar o
+                status.
             </p>
             <div class="space-y-2">
-                <input type="text" id="cookieSession" placeholder="crovesession" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-black">
-                <input type="text" id="cookieToken" placeholder="csrftoken" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-black">
                 <input type="password" id="cookiePin" placeholder="PIN mestre" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-black">
-                <div class="flex gap-2">
-                    <button onclick="salvarSessao()" class="px-4 py-2 bg-black hover:bg-gray-800 text-white text-sm font-medium rounded-lg transition-colors">Salvar sessão</button>
-                    <button onclick="checarSessao()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-lg transition-colors">Status</button>
-                </div>
+                <button onclick="checarSessao()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-lg transition-colors">Status</button>
                 <div id="sessaoInfo" class="text-xs text-gray-600 hidden"></div>
             </div>
         </details>
@@ -117,7 +113,6 @@
 
     <script>
         const API = 'https://api-lexis.lexis-english-account.workers.dev/contrato/rename';
-        const API_SESSAO = 'https://api-lexis.lexis-english-account.workers.dev/contrato/sessao';
         const API_STATUS = 'https://api-lexis.lexis-english-account.workers.dev/contrato/sessao/status';
         const API_CLEANUP = 'https://api-lexis.lexis-english-account.workers.dev/contrato/cleanup';
         const API_RENAME = 'https://api-lexis.lexis-english-account.workers.dev/contrato/rename-completos';
@@ -257,24 +252,6 @@
             };
             el.className = `text-xs ${cores[tipo] || cores.info}`;
             el.textContent = msg;
-        }
-
-        async function salvarSessao() {
-            const crovesession = document.getElementById('cookieSession').value.trim();
-            const csrftoken = document.getElementById('cookieToken').value.trim();
-            const pin = document.getElementById('cookiePin').value.trim();
-            if (!crovesession || !csrftoken) { sessaoInfo('erro', 'Preencha os dois cookies.'); return; }
-            sessaoInfo('info', 'Validando sessão no Crove...');
-            try {
-                const res = await fetch(API_SESSAO, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ pin, crovesession, csrftoken })
-                });
-                const data = await res.json();
-                if (!data.ok) { sessaoInfo('erro', data.erro || 'Erro ao salvar.'); return; }
-                sessaoInfo('ok', 'Sessão salva e validada. Vale por ~2 semanas.');
-            } catch (e) { sessaoInfo('erro', 'Erro de conexão.'); }
         }
 
         async function checarSessao() {
