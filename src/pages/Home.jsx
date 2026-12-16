@@ -223,10 +223,17 @@ const Home = () => {
             <LeadModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} defaultCourse={selectedCourse} />
 
             <style>{`
-.lexis-ar{color-scheme:light;--night:#00061c;--navy:#000b33;--blue:#00205b;--gold:#c9ab69;--goldk:#7f6218;--ink:#0a1130;--soft:#5f6479;--mist:#f5f5f7;--line:#d9dbe3;--pale:#a9b0c8;--pad:clamp(20px,5vw,64px);--ease:cubic-bezier(.22,1,.36,1);margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Mona,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.008em;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.lexis-ar{color-scheme:light;--night:#00061c;--navy:#000b33;--blue:#00205b;--gold:#c9ab69;--goldk:#7f6218;--ink:#0a1130;--soft:#5f6479;--mist:#f5f5f7;--line:#d9dbe3;--pale:#a9b0c8;--pad:clamp(20px,5vw,64px);--ease:cubic-bezier(.22,1,.36,1);margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Mona,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @font-face{font-family:Mona;src:url(/fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 @font-face{font-family:News;src:url(/fonts/newsreader-italic.woff2) format("woff2");font-style:italic;font-weight:200 800;font-display:swap}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+/* mobile-fixes.css forca overflow-x:hidden em <main>/<body>/<html> abaixo de
+   768px. Isso cria um container de scroll local (overflow-y vira "auto" por
+   tabela da spec) e quebra todo position:sticky das secoes .hero/.niv abaixo
+   (funciona no desktop largo, trava no celular). Neutraliza so quando esta
+   pagina esta montada, sem mexer na regra global usada pelas outras paginas. */
+.lexis-ar main{overflow:visible!important;max-width:none!important}
+html:has(.lexis-ar),body:has(.lexis-ar){overflow-x:visible!important;overflow-y:visible!important}
 .lexis-ar *{box-sizing:border-box;min-width:0}
 .lexis-ar h1,.lexis-ar h2,.lexis-ar h3,.lexis-ar p,.lexis-ar ul,.lexis-ar ol,.lexis-ar dl,.lexis-ar dd,.lexis-ar figure,.lexis-ar blockquote{margin:0;padding:0}
 .lexis-ar ul,.lexis-ar ol{list-style:none}
