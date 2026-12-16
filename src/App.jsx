@@ -1,9 +1,16 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { captureUtmParams } from './utils/utm';
 import Home from './pages/Home';
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton';
+
+// A Home tem seu proprio CTA fixo de WhatsApp/consultor; evita duplicar o balao flutuante nela.
+const ConditionalWhatsApp = () => {
+    const location = useLocation();
+    if (location.pathname === '/') return null;
+    return <FloatingWhatsAppButton phoneE164="5519988197383" message="Quero mais informações" />;
+};
 
 const Imersao = lazy(() => import('./pages/Imersao'));
 const PilarImersao = lazy(() => import('./pages/PilarImersao'));
@@ -43,7 +50,7 @@ const App = () => {
                         <Route path="/demo" element={<Demo />} />
                     </Routes>
                 </Suspense>
-                <FloatingWhatsAppButton phoneE164="5519988197383" message="Quero mais informações" />
+                <ConditionalWhatsApp />
             </BrowserRouter>
         </HelmetProvider>
     );
