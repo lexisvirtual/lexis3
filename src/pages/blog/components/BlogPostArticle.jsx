@@ -29,8 +29,11 @@ const BlogPostArticle = ({
   indexHref = '/blog',
   indexLabel = 'Blog',
   relatedHrefBase = '/blog/',
+  categoryHref,
 }) => {
   const { openModal } = useContext(BlogModalContext);
+  const backHref = categoryHref || indexHref;
+  const backLabel = categoryHref ? post.category : indexLabel;
 
   return (
     <article className="ana-prose max-w-none">
@@ -40,7 +43,11 @@ const BlogPostArticle = ({
           {post.category && (
             <>
               <span>›</span>
-              <span>{post.category}</span>
+              {categoryHref ? (
+                <Link to={categoryHref} className="hover:text-[var(--goldk)] transition-colors">{post.category}</Link>
+              ) : (
+                <span>{post.category}</span>
+              )}
             </>
           )}
         </nav>
@@ -93,11 +100,11 @@ const BlogPostArticle = ({
         </div>
 
         <div className="mt-16 pt-10 border-t border-[var(--line)] text-center">
-          <Link to={indexHref} className="inline-flex items-center gap-3 text-[var(--goldk)] font-medium text-sm hover:gap-4 transition-all">
+          <Link to={backHref} className="inline-flex items-center gap-3 text-[var(--goldk)] font-medium text-sm hover:gap-4 transition-all">
             <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
-            Voltar para {indexLabel}
+            Voltar para {backLabel}
           </Link>
         </div>
       </div>

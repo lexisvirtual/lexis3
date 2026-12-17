@@ -39,12 +39,19 @@ const ProfissaoPage = () => {
       isPost
       mainClassName="pt-32 md:pt-48 pb-32 px-6 md:px-6 max-w-4xl mx-auto relative z-10"
     >
-      <ArticleFaqSchema post={post} basePath="/ingles-para" indexPath="/blog" />
+      <ArticleFaqSchema
+        post={post}
+        basePath="/ingles-para"
+        indexPath="/blog"
+        categoryPath="/ingles-para"
+        categoryLabel="Inglês para Profissionais"
+      />
       <BlogPostArticle
         post={post}
         markdownComponents={markdownComponents}
         relatedPosts={relatedPosts}
         relatedHrefBase="/ingles-para/"
+        categoryHref="/ingles-para"
       />
     </BlogPageLayout>
   );

@@ -41,12 +41,19 @@ const EstadoPage = () => {
       isPost
       mainClassName="pt-32 md:pt-48 pb-32 px-6 md:px-6 max-w-4xl mx-auto relative z-10"
     >
-      <ArticleFaqSchema post={post} basePath="/curso-de-ingles-online" indexPath="/blog" />
+      <ArticleFaqSchema
+        post={post}
+        basePath="/curso-de-ingles-online"
+        indexPath="/blog"
+        categoryPath="/curso-de-ingles-online"
+        categoryLabel="Atendimento por Estado"
+      />
       <BlogPostArticle
         post={post}
         markdownComponents={markdownComponents}
         relatedPosts={relatedPosts}
         relatedHrefBase="/curso-de-ingles-online/"
+        categoryHref="/curso-de-ingles-online"
       />
     </BlogPageLayout>
   );

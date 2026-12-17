@@ -1,21 +1,28 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const ArticleFaqSchema = ({ post, basePath = '/blog', indexPath = basePath, indexLabel = 'Blog' }) => {
+const ArticleFaqSchema = ({ post, basePath = '/blog', indexPath = basePath, indexLabel = 'Blog', categoryPath, categoryLabel }) => {
   if (!post) {
     return null;
   }
 
   const url = `https://lexis.academy${basePath}/${post.slug}`;
 
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://lexis.academy/' },
+    { '@type': 'ListItem', position: 2, name: indexLabel, item: `https://lexis.academy${indexPath}` },
+  ];
+
+  if (categoryPath && categoryLabel) {
+    breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: categoryLabel, item: `https://lexis.academy${categoryPath}` });
+  }
+
+  breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: post.title, item: url });
+
   const graph = [
     {
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://lexis.academy/' },
-        { '@type': 'ListItem', position: 2, name: indexLabel, item: `https://lexis.academy${indexPath}` },
-        { '@type': 'ListItem', position: 3, name: post.title, item: url },
-      ],
+      itemListElement: breadcrumbItems,
     },
     {
       '@type': 'Article',
