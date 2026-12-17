@@ -6,8 +6,13 @@ import BlogPageLayout from './components/BlogPageLayout';
 
 const FEATURED_CATEGORY = 'Dúvidas sobre os Cursos';
 
+// Categorias do pipeline antigo de conteudo (gerado automaticamente antes
+// da reestruturacao do blog): ficam ocultas do indice, mas os arquivos
+// continuam no repo e as paginas continuam acessiveis por link direto.
+const HIDDEN_CATEGORIES = ['Dicas', 'Notícias em inglês, Idiomas'];
+
 const BlogIndex = () => {
-  const posts = getPosts();
+  const posts = getPosts().filter((post) => !HIDDEN_CATEGORIES.includes(post.category));
 
   const groups = useMemo(() => {
     const byCategory = new Map();
