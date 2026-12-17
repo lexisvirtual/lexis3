@@ -1,0 +1,226 @@
+.blog-shell {
+  --premium-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --accent-gold: #fbd24c;
+  --section-reveal: 0.75s;
+}
+
+.blog-shell {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent-gold);
+  opacity: 0.7;
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+.word-stagger {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(4px);
+  animation: wordUp 0.7s var(--premium-easing) forwards;
+}
+
+.hero-focus-shift {
+  animation: focusShift 1s var(--premium-easing) forwards;
+}
+
+.ana-heading {
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+@keyframes focusShift {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wordUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ana-prose {
+  color: #94a3b8;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: -0.011em;
+}
+
+.ana-prose h2,
+.ana-prose h3 {
+  color: white;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-top: 4em;
+  margin-bottom: 1.5em;
+}
+
+.ana-prose h2 {
+  font-size: 2.25rem;
+}
+
+.ana-prose h3 {
+  font-size: 1.8rem;
+}
+
+.ana-prose strong {
+  color: white;
+  font-weight: 700;
+}
+
+.ana-prose a {
+  color: #fbd24c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.ana-prose a:hover {
+  opacity: 0.7;
+}
+
+.ana-prose blockquote {
+  border-left: 2px solid #fbd24c;
+  background: transparent;
+  padding: 0 0 0 2rem;
+  margin: 3rem 0;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.ana-prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-scroll-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 1.5rem;
+  margin: 4rem 0;
+  width: 100%;
+}
+
+.ana-prose thead tr {
+  background: transparent;
+}
+
+.ana-prose th {
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 0.85rem;
+  padding: 2rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ana-prose td {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  vertical-align: middle;
+}
+
+.ana-prose tr:last-child td {
+  border-bottom: none;
+}
+
+.ana-prose td:first-child {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: none;
+  width: 30%;
+}
+
+.ana-prose td:nth-child(2) {
+  color: #94a3b8;
+}
+
+.ana-prose td:nth-child(3) {
+  color: white;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .blog-shell::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .ana-heading {
+    font-size: 1.8rem !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .ana-prose h2 {
+    font-size: 1.5rem !important;
+    margin-top: 2em !important;
+    overflow-wrap: break-word;
+  }
+
+  .ana-prose h3 {
+    font-size: 1.25rem !important;
+    overflow-wrap: break-word;
+  }
+
+  .ana-prose table {
+    display: block;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 1rem;
+    position: relative;
+    margin: 0 !important;
+  }
+
+  .ana-prose td,
+  .ana-prose th {
+    min-width: 130px;
+    padding: 0.875rem 1rem !important;
+    font-size: 0.85rem !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word;
+  }
+
+  .ana-prose tbody {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ana-prose thead,
+  .ana-prose tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .ana-prose blockquote {
+    font-size: 1.1rem !important;
+    margin: 2rem 0 !important;
+  }
+}

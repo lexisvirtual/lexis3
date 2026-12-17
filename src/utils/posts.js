@@ -1,49 +1,54 @@
+import { buildPostFromRaw } from './blogParser';
 
+const rawModules = import.meta.glob('/src/posts/*.md', { query: '?raw', import: 'default', eager: true });
 
-// Custom frontmatter parser (replaces gray-matter to avoid Buffer issues)
-function parseFrontmatter(rawContent) {
-    const match = rawContent.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+/**
+ * Cached normalized posts to avoid reparsing markdown on every render.
+ * Keeps full source-compatible API while improving render performance.
+ */
+let cachedPosts = null;
+let cachedPostsBySlug = null;
 
-    if (!match) {
-        return { data: {}, content: rawContent };
+function parsePosts() {
+  const posts = Object.entries(rawModules).map(([pathname, rawContent]) => buildPostFromRaw(pathname, rawContent));
+
+  posts.sort((a, b) => {
+    const dateA = a.dateIso ? new Date(a.dateIso).getTime() : 0;
+    const dateB = b.dateIso ? new Date(b.dateIso).getTime() : 0;
+
+    if (dateA === dateB) {
+      return a.slug.localeCompare(b.slug);
     }
 
-    const [, frontmatterText, content] = match;
-    const data = {};
+    return dateB - dateA;
+  });
 
-    frontmatterText.split('\n').forEach(line => {
-        const colonIndex = line.indexOf(':');
-        if (colonIndex > 0) {
-            const key = line.slice(0, colonIndex).trim();
-            const value = line.slice(colonIndex + 1).trim().replace(/^['"]|['"]$/g, '');
-            data[key] = value;
-        }
-    });
+  const postsBySlug = new Map();
+  posts.forEach((post) => {
+    postsBySlug.set(post.slug, post);
+  });
 
-    return { data, content: content.trim() };
+  cachedPosts = posts;
+  cachedPostsBySlug = postsBySlug;
 }
 
 export function getPosts() {
-    // imports all .md files from src/posts as raw strings
-    const modules = import.meta.glob('/src/posts/*.md', { query: '?raw', import: 'default', eager: true });
+  if (!cachedPosts) {
+    parsePosts();
+  }
 
-    const posts = Object.keys(modules).map((path) => {
-        const slug = path.split('/').pop().replace('.md', '');
-        const rawContent = modules[path];
-        const { data, content } = parseFrontmatter(rawContent);
-
-        return {
-            slug,
-            ...data, // frontmatter properties (title, date, etc)
-            content, // body of the markdown
-        };
-    });
-
-    // Sort by date desc
-    return posts.sort((a, b) => new Date(b.date + 'T12:00:00') - new Date(a.date + 'T12:00:00'));
+  return cachedPosts;
 }
 
 export function getPostBySlug(slug) {
-    const posts = getPosts();
-    return posts.find((post) => post.slug === slug);
+  if (!cachedPostsBySlug) {
+    parsePosts();
+  }
+
+  return cachedPostsBySlug.get(slug);
+}
+
+export function __resetPostCache() {
+  cachedPosts = null;
+  cachedPostsBySlug = null;
 }
