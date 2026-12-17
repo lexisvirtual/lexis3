@@ -43,8 +43,6 @@
 .nav-brand .k-n { fill: #00123a; }
 .nav-brand .k-n2 { fill: #0a2a6b; }
 .nav-brand .w2 { fill: var(--gold); }
-.navbar-light .nav-brand .w2 { fill: var(--goldk); }
-.navbar-light .nav-brand .k-s { fill: #9aa0b3; }
 
 /* Cabecalho global (Navbar.jsx): mesma geometria/comportamento do nav
    da home nova (site-ar), escopado em .site-nav para nao colidir com
@@ -53,14 +51,12 @@
 .site-nav::before { content: ""; position: absolute; inset: 0; backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); opacity: 0; transition: opacity .4s; z-index: -1; }
 .site-nav.on { background: #00061cb8; }
 .site-nav.on::before { opacity: 1; }
-.site-nav.navbar-light { color: var(--ink); background: #ffffffc7; box-shadow: 0 1px 0 #0000000f; }
 .site-nav .site-nav-in { display: flex; align-items: center; height: 58px; max-width: 1180px; margin: auto; padding-inline: clamp(20px, 5vw, 64px); gap: 30px; }
 .site-nav .site-nav-links { display: flex; gap: 28px; font-size: 14px; letter-spacing: 0; list-style: none; margin: 0; padding: 0; }
 .site-nav .site-nav-links a { display: block; padding: 12px 0; opacity: .82; transition: opacity .25s; color: inherit; text-decoration: none; }
 .site-nav .site-nav-links a:hover, .site-nav .site-nav-links a.active { opacity: 1; }
 .site-nav .site-nav-mobile-cta { display: none; }
 .site-nav .site-nav-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 16px; border-radius: 980px; font-weight: 500; font-size: 14px; letter-spacing: 0; background: #fff; color: var(--navy); transition: background .3s, color .3s; border: 0; cursor: pointer; }
-.site-nav.navbar-light .site-nav-cta { background: var(--navy); color: #fff; }
 .site-nav .site-burg { display: none; width: 44px; height: 44px; margin-right: -11px; place-content: center; background: none; border: 0; cursor: pointer; color: inherit; }
 .site-nav .site-burg i { display: block; width: 19px; height: 1.5px; background: currentColor; transition: transform .4s cubic-bezier(.22,1,.36,1); }
 .site-nav .site-burg i + i { margin-top: 6.5px; }

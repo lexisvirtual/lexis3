@@ -13,9 +13,10 @@ const Navbar = ({ onOpenModal }) => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    // Blog tem fundo claro (igual a home nova): usa a variante clara do nav,
-    // igual ao estado "lt" do cabecalho da home quando sai do hero escuro.
     const isBlog = location.pathname.startsWith('/blog');
+    // Sempre solido (fundo azul-marinho) no blog, igual ao cabecalho da home:
+    // nao usa a variante clara, pois o blog nao tem hero escuro para o nav
+    // "flutuar" por cima antes de virar solido.
     const solid = scrolled || isBlog;
 
     const closeMobileMenu = () => setMobileMenuOpen(false);
@@ -35,7 +36,7 @@ const Navbar = ({ onOpenModal }) => {
     return (
         <nav
             style={{ fontFamily: 'Mona, -apple-system, "Segoe UI", sans-serif' }}
-            className={`site-nav ${isBlog ? 'navbar-light' : ''} ${solid ? 'on' : ''} ${mobileMenuOpen ? 'open' : ''}`}
+            className={`site-nav ${solid ? 'on' : ''} ${mobileMenuOpen ? 'open' : ''}`}
         >
             <div dangerouslySetInnerHTML={{ __html: CREST_DEFS_HTML }} />
             <div className="site-nav-in">
