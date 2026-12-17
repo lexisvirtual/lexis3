@@ -5,6 +5,7 @@ import { getProfissoes } from '../../utils/profissoes';
 import { getEstados } from '../../utils/estados';
 import BlogHeader from './components/BlogHeader';
 import BlogPageLayout from './components/BlogPageLayout';
+import TopicCard from './components/TopicCard';
 
 const FEATURED_CATEGORY = 'Dúvidas sobre os Cursos';
 
@@ -50,20 +51,14 @@ const BlogIndex = () => {
           <React.Fragment key={category}>
             <section>
               <h2 className="text-xl md:text-2xl text-[var(--ink)] mb-2 ana-heading">{category}</h2>
-              <div>
+              <div className="grid sm:grid-cols-2 gap-4">
                 {categoryPosts.map((post) => (
-                  <Link
+                  <TopicCard
                     key={post.slug}
                     to={`/blog/${post.slug}`}
-                    className="group flex items-center justify-between gap-6 py-4 border-t border-[var(--line)] last:border-b"
-                  >
-                    <span className="text-[var(--ink)] font-medium group-hover:text-[var(--goldk)] transition-colors">
-                      {post.title}
-                    </span>
-                    <svg className="w-4 h-4 text-[var(--soft)] shrink-0 group-hover:text-[var(--gold)] group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </Link>
+                    title={post.title}
+                    description={post.description}
+                  />
                 ))}
               </div>
             </section>
@@ -73,20 +68,14 @@ const BlogIndex = () => {
                 <h2 className="text-xl md:text-2xl text-[var(--ink)] mb-2 ana-heading">
                   <Link to={basePath} className="hover:text-[var(--goldk)] transition-colors">{title}</Link>
                 </h2>
-                <div>
+                <div className="grid sm:grid-cols-2 gap-4">
                   {getItems().map((item) => (
-                    <Link
+                    <TopicCard
                       key={item.slug}
                       to={`${basePath}/${item.slug}`}
-                      className="group flex items-center justify-between gap-6 py-4 border-t border-[var(--line)] last:border-b"
-                    >
-                      <span className="text-[var(--ink)] font-medium group-hover:text-[var(--goldk)] transition-colors">
-                        {item.title}
-                      </span>
-                      <svg className="w-4 h-4 text-[var(--soft)] shrink-0 group-hover:text-[var(--gold)] group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </Link>
+                      title={item.title}
+                      description={item.description}
+                    />
                   ))}
                 </div>
               </section>

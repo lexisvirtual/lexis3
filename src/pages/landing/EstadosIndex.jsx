@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import BlogPageLayout from '../blog/components/BlogPageLayout';
+import TopicCard from '../blog/components/TopicCard';
 import { getEstados } from '../../utils/estados';
 
 const REGION_ORDER = ['Nordeste', 'Sudeste', 'Sul', 'Centro-Oeste', 'Norte'];
@@ -47,20 +48,14 @@ const EstadosIndex = () => {
         {groups.map(([region, regionPosts]) => (
           <section key={region}>
             <h2 className="text-xl md:text-2xl text-[var(--ink)] mb-2 ana-heading">{region}</h2>
-            <div>
+            <div className="grid sm:grid-cols-2 gap-4">
               {regionPosts.map((post) => (
-                <Link
+                <TopicCard
                   key={post.slug}
                   to={`/curso-de-ingles-online/${post.slug}`}
-                  className="group flex items-center justify-between gap-6 py-4 border-t border-[var(--line)] last:border-b"
-                >
-                  <span className="text-[var(--ink)] font-medium group-hover:text-[var(--goldk)] transition-colors">
-                    {post.title}
-                  </span>
-                  <svg className="w-4 h-4 text-[var(--soft)] shrink-0 group-hover:text-[var(--gold)] group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
+                  title={post.title}
+                  description={post.description}
+                />
               ))}
             </div>
           </section>
