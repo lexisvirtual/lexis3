@@ -14,10 +14,13 @@ const Navbar = ({ onOpenModal }) => {
     }, []);
 
     const isBlog = location.pathname.startsWith('/blog');
-    // Sempre solido (fundo azul-marinho) no blog, igual ao cabecalho da home:
-    // nao usa a variante clara, pois o blog nao tem hero escuro para o nav
-    // "flutuar" por cima antes de virar solido.
-    const solid = scrolled || isBlog;
+    // Paginas de conteudo com fundo claro (sem hero escuro): o nav precisa
+    // nascer solido (fundo azul-marinho), senao o texto branco some sobre
+    // o fundo branco antes do usuario rolar a pagina.
+    const isLightContentPage = isBlog
+        || location.pathname.startsWith('/ingles-para')
+        || location.pathname.startsWith('/curso-de-ingles-online');
+    const solid = scrolled || isLightContentPage;
 
     const closeMobileMenu = () => setMobileMenuOpen(false);
     const toggleMobileMenu = () => setMobileMenuOpen((open) => !open);
@@ -36,7 +39,7 @@ const Navbar = ({ onOpenModal }) => {
     return (
         <nav
             style={{ fontFamily: 'Mona, -apple-system, "Segoe UI", sans-serif' }}
-            className={`site-nav ${solid ? 'on' : ''} ${mobileMenuOpen ? 'open' : ''}`}
+            className={`site-nav ${solid ? 'on' : ''} ${isLightContentPage ? 'opaque' : ''} ${mobileMenuOpen ? 'open' : ''}`}
         >
             <div dangerouslySetInnerHTML={{ __html: CREST_DEFS_HTML }} />
             <div className="site-nav-in">

@@ -22,14 +22,21 @@ const FaqAccordion = ({ faq }) => {
   );
 };
 
-const BlogPostArticle = ({ post, markdownComponents, relatedPosts = [] }) => {
+const BlogPostArticle = ({
+  post,
+  markdownComponents,
+  relatedPosts = [],
+  indexHref = '/blog',
+  indexLabel = 'Blog',
+  relatedHrefBase = '/blog/',
+}) => {
   const { openModal } = useContext(BlogModalContext);
 
   return (
     <article className="ana-prose max-w-none">
       <header className="mb-16 max-w-full overflow-hidden">
         <nav className="text-[13px] text-[var(--soft)] mb-6 flex items-center gap-2 flex-wrap">
-          <Link to="/blog" className="hover:text-[var(--goldk)] transition-colors">Blog</Link>
+          <Link to={indexHref} className="hover:text-[var(--goldk)] transition-colors">{indexLabel}</Link>
           {post.category && (
             <>
               <span>›</span>
@@ -86,11 +93,11 @@ const BlogPostArticle = ({ post, markdownComponents, relatedPosts = [] }) => {
         </div>
 
         <div className="mt-16 pt-10 border-t border-[var(--line)] text-center">
-          <Link to="/blog" className="inline-flex items-center gap-3 text-[var(--goldk)] font-medium text-sm hover:gap-4 transition-all">
+          <Link to={indexHref} className="inline-flex items-center gap-3 text-[var(--goldk)] font-medium text-sm hover:gap-4 transition-all">
             <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
-            Voltar para o blog
+            Voltar para {indexLabel}
           </Link>
         </div>
       </div>
@@ -102,7 +109,7 @@ const BlogPostArticle = ({ post, markdownComponents, relatedPosts = [] }) => {
             {relatedPosts.map((related) => (
               <Link
                 key={related.slug}
-                to={`/blog/${related.slug}`}
+                to={`${relatedHrefBase}${related.slug}`}
                 className="bg-[var(--mist)] rounded-2xl p-6 hover:bg-white hover:shadow-md transition-all group"
               >
                 <span className="text-[var(--ink)] font-bold group-hover:text-[var(--goldk)] transition-colors">{related.title}</span>

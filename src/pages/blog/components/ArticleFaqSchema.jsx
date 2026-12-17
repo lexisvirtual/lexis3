@@ -1,19 +1,19 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const ArticleFaqSchema = ({ post }) => {
+const ArticleFaqSchema = ({ post, basePath = '/blog', indexPath = basePath, indexLabel = 'Blog' }) => {
   if (!post) {
     return null;
   }
 
-  const url = `https://lexis.academy/blog/${post.slug}`;
+  const url = `https://lexis.academy${basePath}/${post.slug}`;
 
   const graph = [
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://lexis.academy/' },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://lexis.academy/blog' },
+        { '@type': 'ListItem', position: 2, name: indexLabel, item: `https://lexis.academy${indexPath}` },
         { '@type': 'ListItem', position: 3, name: post.title, item: url },
       ],
     },

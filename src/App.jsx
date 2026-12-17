@@ -21,6 +21,8 @@ const TheWay = lazy(() => import('./pages/TheWay'));
 const BlogIndex = lazy(() => import('./pages/blog/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/blog/BlogPost'));
 const BlogPauta = lazy(() => import('./pages/blog/BlogPauta'));
+const ProfissaoPage = lazy(() => import('./pages/landing/ProfissaoPage'));
+const EstadoPage = lazy(() => import('./pages/landing/EstadoPage'));
 const LeoInsights = lazy(() => import('./pages/LeoInsights'));
 const Aplicacao = lazy(() => import('./pages/Aplicacao'));
 const Demo = lazy(() => import('./pages/Demo'));
@@ -45,6 +47,8 @@ const App = () => {
                         <Route path="/blog" element={<BlogIndex />} />
                         <Route path="/blog/pauta" element={<BlogPauta />} />
                         <Route path="/blog/:slug" element={<BlogPost />} />
+                        <Route path="/ingles-para/:slug" element={<ProfissaoPage />} />
+                        <Route path="/curso-de-ingles-online/:slug" element={<EstadoPage />} />
                         <Route path="/leo-insights" element={<LeoInsights />} />
                         <Route path="/aplicacao" element={<Aplicacao />} />
                         <Route path="/demo" element={<Demo />} />
