@@ -34,7 +34,7 @@ const BlogIndex = () => {
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
-              className={`px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all ${activeCategory === category ? 'bg-[#fbd24c] text-[#0f172a]' : 'bg-white/5 text-white/60 hover:bg-white/10'}`}
+              className={`px-6 py-2.5 rounded-full text-xs font-medium tracking-wide transition-all ${activeCategory === category ? 'bg-[var(--navy)] text-white' : 'bg-[var(--mist)] text-[var(--soft)] hover:bg-[var(--line)]'}`}
             >
               {category}
             </button>

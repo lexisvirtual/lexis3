@@ -27,7 +27,7 @@ const BlogPageLayout = ({
 
   return (
     <BlogModalContext.Provider value={{ openModal }}>
-      <div className={`flex flex-col w-full min-h-screen relative overflow-x-hidden ana-design-system blog-shell bg-[#0f172a]${isPost ? ' blog-post-shell' : ''}`}>
+      <div className={`flex flex-col w-full min-h-screen relative overflow-x-hidden ana-design-system blog-shell${isPost ? ' blog-post-shell' : ''}`}>
         <SEO
           title={title}
           description={description}

@@ -12,6 +12,9 @@ const Navbar = ({ onOpenModal }) => {
     }, []);
 
     const isHome = location.pathname === '/';
+    // Blog agora tem fundo claro (igual a home nova); o nav precisa ficar
+    // sempre solido ali, sem o estado transparente pensado para hero escuro.
+    const alwaysSolid = location.pathname.startsWith('/blog');
 
     const handleAnchorClick = (e, id) => {
         if (isHome) {
@@ -25,7 +28,7 @@ const Navbar = ({ onOpenModal }) => {
     const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
 
     return (
-        <nav className={`fixed top-0 w-full z-[100] transition-all duration-500 ${scrolled || mobileMenuOpen ? "navbar-blur py-3 shadow-2xl bg-[#0f172a]/90 backdrop-blur-md" : "bg-transparent py-8"}`}>
+        <nav className={`fixed top-0 w-full z-[100] transition-all duration-500 ${scrolled || mobileMenuOpen || alwaysSolid ? "navbar-blur py-3 shadow-2xl bg-[#0f172a]/90 backdrop-blur-md" : "bg-transparent py-8"}`}>
             <div className="max-w-7xl mx-auto px-8 flex justify-between items-center relative">
                 <Link to="/" className="flex items-center gap-3 group cursor-pointer z-50" onClick={(e) => handleAnchorClick(e, 'inicio')}>
                     <picture>

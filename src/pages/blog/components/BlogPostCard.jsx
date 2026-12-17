@@ -25,40 +25,39 @@ const BlogPostCard = ({ post, index }) => {
   return (
     <Link
       to={`/blog/${post.slug}`}
-      className="group bg-white/[0.03] backdrop-blur-sm border border-white/5 rounded-3xl overflow-hidden hover:border-[#fbd24c]/30 transition-all duration-500 hover:transform hover:-translate-y-2 block h-full relative"
+      className="group bg-[var(--mist)] rounded-3xl overflow-hidden hover:bg-white hover:shadow-xl transition-all duration-500 hover:transform hover:-translate-y-2 block h-full relative"
       style={{
         animation: `wordUp 0.7s var(--premium-easing) forwards ${0.5 + index * 0.1}s`,
         opacity: 0,
       }}
     >
       {post.image && (
-        <div className="h-56 overflow-hidden border-b border-white/5 relative">
-          <div className="absolute inset-0 bg-[#fbd24c]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+        <div className="h-56 overflow-hidden relative">
           <img
             src={post.image}
             alt={post.title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 filter group-hover:grayscale-0 grayscale-[40%]"
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
             loading="lazy"
           />
         </div>
       )}
 
       <div className="p-10">
-        <div className="text-[#fbd24c] text-[10px] font-black uppercase tracking-[0.2em] mb-4 opacity-60 group-hover:opacity-100 transition-opacity">
+        <div className="text-[var(--goldk)] text-[10px] font-black uppercase tracking-[0.2em] mb-4 opacity-70 group-hover:opacity-100 transition-opacity">
           {formatDate(post.date)}
         </div>
 
-        <h2 className="text-2xl font-black text-white mb-4 group-hover:text-[#fbd24c] transition-colors line-clamp-2 ana-heading">
+        <h2 className="text-2xl text-[var(--ink)] mb-4 group-hover:text-[var(--goldk)] transition-colors line-clamp-2 ana-heading">
           {post.title}
         </h2>
 
-        <p className="text-slate-400 mb-8 line-clamp-3 text-sm font-medium leading-relaxed opacity-70 group-hover:opacity-100 transition-opacity">
+        <p className="text-[var(--soft)] mb-8 line-clamp-3 text-sm font-medium leading-relaxed">
           {post.description}
         </p>
 
-        <span className="inline-flex items-center gap-2 text-white text-xs font-black uppercase tracking-widest group-hover:gap-4 transition-all">
+        <span className="inline-flex items-center gap-2 text-[var(--ink)] text-xs font-black uppercase tracking-widest group-hover:gap-4 transition-all">
           Ler artigo
-          <svg className="w-4 h-4 text-[#fbd24c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
         </span>
